@@ -5,5 +5,5 @@ flask-cors
 psycopg2-binary
 bcrypt
 rapidfuzz
-pytest
 gunicorn
+pytest
