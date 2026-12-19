@@ -15,11 +15,12 @@ def create_app(config=None):
         db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
     elif db_url.startswith("postgresql://"):
         db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+
     app.config.update(
         SQLALCHEMY_DATABASE_URI=db_url,
         JWT_SECRET_KEY=os.getenv("JWT_SECRET_KEY", "dev-secret-change-me"),
-        JWT_ACCESS_TOKEN_EXPIRES=60 * 60 * 24 * 3,   # 3 days, comfortable for a demo
-        ALLOWED_EMAIL_DOMAIN=os.getenv("ALLOWED_EMAIL_DOMAIN", "rset.edu.in"),  # confirm real domain
+        JWT_ACCESS_TOKEN_EXPIRES=60 * 60 * 24 * 3,
+        ALLOWED_EMAIL_DOMAIN=os.getenv("ALLOWED_EMAIL_DOMAIN", "rset.edu.in"),
     )
     if config:
         app.config.update(config)
