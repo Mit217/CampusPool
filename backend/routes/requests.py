@@ -2,7 +2,7 @@ from flask import Blueprint, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from sqlalchemy import select
 from models import db, Ride, JoinRequest, Location, User, utcnow
-from utils import err, notify
+from utils import err, notify, has_conflict
 
 bp = Blueprint("requests", __name__)
 
@@ -26,7 +26,8 @@ def join(ride_id):
         return err("This ride is no longer available", 409)
     if ride.depart_at <= utcnow():
         return err("This ride has already departed", 409)
-
+    if has_conflict(uid, ride.depart_at):
+        return err("You already have a ride around this time", 409)
     try:
         pickup_id, dropoff_id = int(d.get("pickup_id")), int(d.get("dropoff_id"))
     except (TypeError, ValueError):

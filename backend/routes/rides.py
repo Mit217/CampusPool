@@ -7,6 +7,7 @@ from models import db, Ride, Location, JoinRequest, utcnow
 from services.fare import split_fare
 from services.matching import resolve_location
 from utils import err, parse_dt, notify
+from utils import err, parse_dt, notify, has_conflict
 
 bp = Blueprint("rides", __name__)
 RIDE_TYPES = ("own_vehicle", "shared_cab")
@@ -29,6 +30,8 @@ def ride_to_dict(r, viewer_id=None):
         "seats_available": r.seats_available,
         "total_cost": float(r.total_cost) if r.total_cost is not None else None,
         "per_head": split_fare(r.total_cost, accepted),
+        "per_head": split_fare(r.total_cost, accepted),
+        "per_head_if_join": split_fare(r.total_cost, accepted + 1) if r.seats_available > 0 else None,
         "status": r.status,
         "notes": r.notes,
         "creator": {"id": r.creator.id, "name": r.creator.name,
@@ -80,6 +83,8 @@ def create_ride():
         return err("Departure time must be in the future")
     if not db.session.get(Location, origin_id) or not db.session.get(Location, dest_id):
         return err("Unknown location")
+    if has_conflict(uid, depart_at):
+        return err("You already have a ride around this time", 409)
 
     ride = Ride(creator_id=uid, ride_type=d["ride_type"], origin_id=origin_id,
                 destination_id=dest_id, depart_at=depart_at, total_seats=seats,
