@@ -6,7 +6,7 @@ CampusPool is a campus carpooling and shared-cab coordination platform for Rajag
 
 > CampusPool is **not** a cab-booking app. It does not book cabs or integrate with Uber/Rapido. It helps students make better use of journeys that are already happening.
 
-**Live demo:** `[<your-vercel-url>](https://campus-pool-nine.vercel.app/)` · **API:** https://campuspool-skxv.onrender.com/health
+**Live demo:** https://campus-pool-nine.vercel.app/ · **API:** https://campuspool-skxv.onrender.com/health
 
 <!-- Add 2-3 screenshots here: Find a ride, Ride detail, My rides -->
 
