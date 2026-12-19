@@ -10,9 +10,11 @@ jwt = JWTManager()
 def create_app(config=None):
     app = Flask(__name__)
     db_url = os.getenv("DATABASE_URL", "sqlite:///campuspool.db")
-    if db_url.startswith("postgres://"):            # Render/Heroku style URL
-        db_url = db_url.replace("postgres://", "postgresql://", 1)
-
+    # Force the psycopg2 driver (newer SQLAlchemy defaults to psycopg v3)
+    if db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    elif db_url.startswith("postgresql://"):
+        db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     app.config.update(
         SQLALCHEMY_DATABASE_URI=db_url,
         JWT_SECRET_KEY=os.getenv("JWT_SECRET_KEY", "dev-secret-change-me"),
